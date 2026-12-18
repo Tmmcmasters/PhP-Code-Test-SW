@@ -7,6 +7,9 @@
     <style>
         body { font-family: sans-serif; margin: 2rem; }
 
+        .ship-dates { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+        .ship-dates button { padding: 0.5rem 0.75rem; font: inherit; cursor: pointer; }
+
         .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
         .filters a { padding: 0.5rem 0.75rem; border: 1px solid #555; border-radius: 4px; color: #222; text-decoration: none; }
         .filters a:hover { background: #eee; }
@@ -21,6 +24,14 @@
 </head>
 <body>
     <h1>Customer Comments</h1>
+
+    <form class="ship-dates" method="post" action="{{ url('/ship-dates') }}">
+        @csrf
+        <button>Populate Ship Dates</button>
+        @if (session('status'))
+            <span role="status">{{ session('status') }}</span>
+        @endif
+    </form>
 
     <nav class="filters" aria-label="Filter by category">
         <a href="{{ url('/') }}" @if (! $selected) aria-current="page" @endif>
