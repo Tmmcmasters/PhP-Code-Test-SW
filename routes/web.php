@@ -1,7 +1,6 @@
 <?php
 
+use App\Http\Controllers\CommentReportController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [CommentReportController::class, 'index']);
