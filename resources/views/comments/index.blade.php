@@ -9,6 +9,8 @@
 
         .ship-dates { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 1rem; }
         .ship-dates button { padding: 0.5rem 0.75rem; font: inherit; cursor: pointer; }
+        .ship-dates [role="status"] { white-space: pre-line; }
+        .ship-dates .error { color: #b00020; }
 
         .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
         .filters a { padding: 0.5rem 0.75rem; border: 1px solid #555; border-radius: 4px; color: #222; text-decoration: none; }
@@ -30,6 +32,9 @@
         <button>Populate Ship Dates</button>
         @if (session('status'))
             <span role="status">{{ session('status') }}</span>
+        @endif
+        @if (session('error'))
+            <span class="error" role="alert">{{ session('error') }}</span>
         @endif
     </form>
 

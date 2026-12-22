@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\OrderComment;
 use App\Services\CommentCategorizer;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 
@@ -34,7 +35,13 @@ class CommentReportController extends Controller
 
     public function populateShipDates()
     {
-        Artisan::call('comments:populate-ship-dates');
+        try {
+            Artisan::call('comments:populate-ship-dates');
+        } catch (QueryException $exception) {
+            report($exception);
+
+            return back()->with('error', 'The ship dates could not be updated. Please try again.');
+        }
 
         return back()->with('status', Artisan::output());
     }
